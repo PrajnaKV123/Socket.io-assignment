@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Socket Test</title>
+</head>
+<body>
+
+<h2>Socket.IO Fraud Alerts</h2>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+<script>
+  const socket = io("http://localhost:3000");
+
+  socket.on("connect", () => {
+    console.log("Connected");
+
+    socket.emit("join_user_room", "u1");
+  });
+
+  socket.on("fraud_alert", (data) => {
+    console.log("Fraud Alert:", data);
+
+    const p = document.createElement("p");
+    p.innerText = JSON.stringify(data);
+
+    document.body.appendChild(p);
+  });
+</script>
+
+</body>
+</html>
